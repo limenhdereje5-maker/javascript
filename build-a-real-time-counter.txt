@@ -1,0 +1,82 @@
+** start of index.html **
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Time Counter</title>
+    <link rel="stylesheet"href="styles.css">
+</head>
+
+<body>
+    <div>
+<h1>Real-Time Character Counter</h1>
+</div>
+<textarea id="text-input"placeholder="type something here..."></textarea>
+<p id="char-count">Character Count: 0/50</p>
+<script src="script.js"></script>
+</body>
+
+
+</html>
+
+** end of index.html **
+
+** start of styles.css **
+
+body{
+  display:flex;
+  flex-direction:column;
+
+}
+div{
+  width:500px;
+  margin:10px;height:50px;
+  padding:none;
+background-color:yellow;
+}
+textarea{
+width:300px;
+height:100px;
+}
+.filled{
+  color:red
+}
+
+** end of styles.css **
+
+** start of script.js **
+
+let validater = document.querySelector("#text-input");
+let replace = document.querySelector("#char-count");
+
+validater.addEventListener("input", upDateCount);
+
+function upDateCount() {
+  // Step 1: Get current input value
+  let value = validater.value;
+
+  // Step 2: Trim if more than 50 characters
+  if (value.length > 50) {
+    value = value.slice(0, 50);
+    validater.value = value; // Put trimmed value back into input
+  }
+
+  // Step 3: Get current count
+  let count = value.length;
+
+  // Step 4: Update paragraph text
+  replace.textContent = `Character Count: ${count}/50`;
+
+  // Step 5: Change color if limit reached
+  if (count >= 50) {
+    replace.style.color = "red";
+  } else {
+    replace.style.color = "black";
+  }
+}
+
+** end of script.js **
+
